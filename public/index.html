@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Painel do Bot</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">♪</span> Painel do Bot</div>
+    <div class="conn" id="conn"><span class="dot"></span><span id="connText">Conectando…</span></div>
+  </header>
+
+  <main>
+    <section class="card now" id="now">
+      <div class="cover" id="cover"><span>♪</span></div>
+      <div class="now-info">
+        <div class="muted small" id="where">Bot fora da call. Use /entrar no Discord.</div>
+        <h1 id="title">Nada tocando</h1>
+        <div class="muted" id="meta">&nbsp;</div>
+
+        <div class="progress">
+          <span id="elapsed">0:00</span>
+          <div class="bar"><div class="fill" id="fill"></div></div>
+          <span id="total">0:00</span>
+        </div>
+
+        <div class="controls">
+          <button id="btnLoop" class="ghost" title="Repetir">🔁 <small id="loopLabel">Off</small></button>
+          <button id="btnPause" class="primary" title="Pausar / continuar">▶</button>
+          <button id="btnSkip" title="Pular">⏭</button>
+          <button id="btnStop" title="Parar e limpar a fila">⏹</button>
+          <button id="btnShuffle" class="ghost" title="Embaralhar a fila">🔀</button>
+        </div>
+
+        <div class="volume">
+          <span>🔈</span>
+          <input type="range" id="volume" min="0" max="100" value="50" aria-label="Volume">
+          <span id="volLabel">50%</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Adicionar música</h2>
+        <form id="addForm" class="row">
+          <input id="query" type="text" placeholder="Nome da música ou link (YouTube, SoundCloud, mp3…)" autocomplete="off">
+          <button class="primary" type="submit">Adicionar</button>
+        </form>
+        <p class="muted small">Links de playlist do YouTube adicionam a playlist inteira (até 100). Spotify entra na próxima etapa.</p>
+
+        <h3>Músicas do PC</h3>
+        <label class="drop" id="drop">
+          <input type="file" id="fileInput" accept=".mp3,.wav,.ogg,.flac,.m4a,.aac,.opus,.webm,audio/*" multiple hidden>
+          <span>📁 Clique ou arraste arquivos de áudio aqui para enviar</span>
+          <div class="upbar" id="upbar" hidden><div class="fill" id="upfill"></div></div>
+        </label>
+        <ul class="list files" id="files"></ul>
+      </section>
+
+      <section class="card">
+        <div class="head">
+          <h2>Fila <small class="muted" id="qCount"></small></h2>
+          <button class="ghost small-btn" id="btnClear">Limpar</button>
+        </div>
+        <ul class="list queue" id="queue"></ul>
+      </section>
+    </div>
+  </main>
+
+  <div id="toasts" aria-live="polite"></div>
+</body>
+</html>
